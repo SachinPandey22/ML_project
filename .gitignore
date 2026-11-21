@@ -1,0 +1,19 @@
+# Local assistant / course material (not part of the submission repo)
+CLAUDE.md
+ProjectInstructions*.pdf
+
+# Data (large; download from OpenML #45716)
+dataset
+dataset.csv
+*.arff
+*.parquet
+
+# Python / Jupyter
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
