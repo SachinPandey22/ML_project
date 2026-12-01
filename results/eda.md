@@ -25,6 +25,12 @@
 | validation | 13136.00000 |  54.00000 | 0.13545 | 0.04147 | 0.00182 |  0.12841 | 0.37387 |
 | test       | 13096.00000 |  95.00000 | 0.13001 | 0.03891 | 0.00182 |  0.12694 | 0.25652 |
 
+## Rows used for fitting and scoring
+
+- Missing-target gaps: 91 runs, median length 4 h, longest 24 h
+- Rows dropped because the target or a target lag is missing: train 862 of 39571, validation 209 of 13190, test 238 of 13191
+- Rows used: train 38,709, validation 12,981, test 12,953
+
 ## Outliers (train target)
 
 - IQR fences: [0.01309, 0.23078] A → 130 points outside (0.33%)
@@ -40,7 +46,7 @@
 
 | feature                             | group               |      r |
 |:------------------------------------|:--------------------|-------:|
-| prev_NPWD2372                       | lag                 |  0.452 |
+| lag1                                | lag                 |  0.452 |
 | bAPSF [min]@dmop_binary_grouped     | dmop_binary_grouped |  0.348 |
 | ATTTF301F [min]@dmop                | dmop                |  0.340 |
 | APSF14A2 [min]@dmop                 | dmop                |  0.339 |

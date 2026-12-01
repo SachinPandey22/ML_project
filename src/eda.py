@@ -5,12 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from data import ROOT, TARGET, PREV, GROUPS, load, group_of, feature_columns, split_masks
-
-FIG = ROOT / "figures"
-RES = ROOT / "results"
-FIG.mkdir(exist_ok=True)
-RES.mkdir(exist_ok=True)
+from data import FIG, RES, TARGET, PREV, GROUPS, load, group_of, feature_columns, split_masks, usable_mask
 
 df = load()
 tr, va, te = split_masks(len(df))
@@ -20,7 +15,7 @@ out = []
 
 # --- Overview -----------------------------------------------------------
 n, d = df.shape[0], 518
-miss = int(df.drop(columns=["time", PREV]).isna().sum().sum())
+miss = int(df.iloc[:, :d].isna().sum().sum())   # the 518 original columns only
 out += ["## Overview", "",
         f"- Rows: {n:,}; columns in file: {d}; cells: {n * d:,}",
         f"- Missing cells: {miss:,} ({miss / (n * d):.2%}); present: {n * d - miss:,}",
@@ -50,6 +45,19 @@ def stats(s):
             "std": s.std(), "min": s.min(), "median": s.median(), "max": s.max()}
 st = pd.DataFrame({k: stats(y[m]) for k, m in [("train", tr), ("validation", va), ("test", te)]}).T
 out += [f"## `{TARGET}` statistics by split (A)", "", st.to_markdown(floatfmt=".5f"), ""]
+
+# --- Rows dropped by the missing-value policy (target or any lag missing) --
+ok = usable_mask(df)
+gap = y.isna()
+runs = (gap != gap.shift()).cumsum()[gap].value_counts()
+out += ["## Rows used for fitting and scoring", "",
+        f"- Missing-target gaps: {len(runs)} runs, median length {int(runs.median())} h, "
+        f"longest {int(runs.max())} h",
+        "- Rows dropped because the target or a target lag is missing: "
+        + ", ".join(f"{lab} {int((~ok & m).sum())} of {int(m.sum())}"
+                    for lab, m in [("train", tr), ("validation", va), ("test", te)]),
+        f"- Rows used: train {int((ok & tr).sum()):,}, validation {int((ok & va).sum()):,}, "
+        f"test {int((ok & te).sum()):,}", ""]
 
 # --- Outliers on the training target ------------------------------------
 yt = y[tr].dropna()
