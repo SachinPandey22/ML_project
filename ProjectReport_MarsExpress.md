@@ -179,6 +179,7 @@ Beyond the course, the same pipeline could be applied to the other 32 power line
 2. Dataset: `ThermalPowerConsumptionMarsExpress60`, OpenML #45716. https://www.openml.org/d/45716
 3. F. Pedregosa et al., "Scikit-learn: Machine Learning in Python," *JMLR* 12, 2825–2830 (2011).
 4. Python, pandas, NumPy, SciPy, scikit-learn, Matplotlib; CS 4347 course slides (Dr. J. Tešić).
+5. Project code, results and report: https://github.com/SachinPandey22/ML_project
 
 ## 10. Submission Checklist
 
