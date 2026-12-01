@@ -193,7 +193,7 @@ Results on validation (fit on train):
 |---|---|---:|---:|---:|---:|
 | None | all columns (variance filter only) | 530 | 0.02038 | 0.01094 | 14.7 |
 | Filter | top 25 / 50 / 100 by \|r\| (train) | 29–104 | 0.0242–0.0233 | 0.0178–0.0166 | 1–4 |
-| Embedded | Lasso non-zero | 324 | 0.02080 | 0.01081 | 7.7 |
+| Embedded | Lasso non-zero | 320 | 0.02080 | 0.01081 | 7.7 |
 | Embedded | **RF importance top 50** | **54** | 0.01883 | **0.01073** | **2.6** |
 | Embedded | RF importance top 25 / 100 | 29 / 104 | 0.01936 / 0.01853 | 0.01084 / 0.01074 | 1.3 / 4.9 |
 | Projection | PCA 10 comps | 14 | 0.02524 | 0.02273 | 1.1 |
