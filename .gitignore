@@ -1,12 +1,32 @@
-# Local assistant / course material (not part of the submission repo)
+# The repo holds only the code and the final submission:
+#   src/*.py, requirements.txt, README.md, figures/, results/,
+#   ProjectReport_MarsExpress.md/.pdf, ProjectPresentation_MarsExpress.pptx
+
+# Local assistant notes and planning
 CLAUDE.md
+docs/
+.claude/
+
+# Course material and blank templates
 ProjectInstructions*.pdf
+ProjectProgress.md
+ProjectReport.md
+ProjectPresentation.pptx
+
+# Earlier-phase deliverables (already submitted on Canvas)
+ProjectProposal_*.md
+ProjectProgress_*.md
+ProjectProgress_*.pdf
 
 # Data (large; download from OpenML #45716)
 dataset
 dataset.csv
 *.arff
 *.parquet
+
+# Logs and scratch
+*.log
+results/.*
 
 # Python / Jupyter
 .venv/
